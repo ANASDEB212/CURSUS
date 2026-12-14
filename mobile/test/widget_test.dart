@@ -735,36 +735,17 @@ void main() {
     expect(find.text('2027-2028'), findsNothing);
   });
 
-  testWidgets('configures a private IP and restores it when reopened', (
+  testWidgets('opens sign-in directly with the Android emulator API', (
     tester,
   ) async {
-    FlutterSecureStorage.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({'grade-api-url': 'obsolete'});
 
     await tester.pumpWidget(const ServerApp());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Configurer le serveur'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), '8.8.8.8');
-    await tester.tap(find.text('Enregistrer'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Saisissez une IPv4'), findsOneWidget);
-
-    await tester.enterText(find.byType(TextField), '192.168.1.100');
-    await tester.tap(find.text('Enregistrer'));
-    await tester.pumpAndSettle();
     expect(find.text('Se connecter'), findsOneWidget);
-    expect(await ApiConfig.load(), Uri.parse('http://192.168.1.100:8080/api/'));
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pumpWidget(const ServerApp());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Adresse du serveur'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, '192.168.8.20');
-    await tester.tap(find.text('Enregistrer'));
-    await tester.pumpAndSettle();
-    expect(find.text('Se connecter'), findsOneWidget);
-    expect(await ApiConfig.load(), Uri.parse('http://192.168.8.20:8080/api/'));
+    expect(find.text('Configurer le serveur'), findsNothing);
+    expect(find.text('Adresse du serveur'), findsNothing);
+    expect(ApiConfig.baseUri, Uri.parse('http://10.0.2.2:8080/api/'));
   });
 
   test('accepts HTTPS and private IPv4 HTTP API origins', () {

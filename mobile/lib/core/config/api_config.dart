@@ -1,27 +1,10 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-
 class ApiConfig {
-  static const configuredUrl = String.fromEnvironment('API_BASE_URL');
-  static const _storage = FlutterSecureStorage();
-  static const _storageKey = 'grade-api-url';
+  static const _configuredUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://10.0.2.2:8080/api',
+  );
 
-  static Future<Uri?> load() async {
-    final saved = await _storage.read(key: _storageKey);
-    final value = saved ?? configuredUrl;
-    return value.trim().isEmpty ? null : parse(value);
-  }
-
-  static Future<void> save(Uri base) =>
-      _storage.write(key: _storageKey, value: base.toString());
-
-  static Uri parseAddress(String value) {
-    final address = value.trim();
-    if (RegExp(r'^\d{1,3}(\.\d{1,3}){3}(:\d+)?$').hasMatch(address)) {
-      final host = address.contains(':') ? address : '$address:8080';
-      return parse('http://$host/api');
-    }
-    return parse(address);
-  }
+  static Uri get baseUri => parse(_configuredUrl);
 
   static Uri parse(String value) {
     final uri = Uri.tryParse(value.trim());
@@ -41,8 +24,8 @@ class ApiConfig {
         (uri.scheme != 'https' &&
             (uri.scheme != 'http' || !_isPrivateIpv4(uri.host)))) {
       throw const FormatException(
-        'Saisissez une IPv4 privée (ex. 192.168.1.100) ou une URL complète '
-        'se terminant par /api. Utilisez HTTPS hors du réseau local.',
+        'API_BASE_URL doit se terminer par /api et utiliser HTTPS ou une '
+        'adresse IPv4 privée en HTTP.',
       );
     }
     return uri.replace(path: '/api/');

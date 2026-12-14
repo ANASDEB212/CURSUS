@@ -5,7 +5,6 @@ import 'core/network/api_client.dart';
 import 'core/theme.dart';
 import 'core/widgets/records.dart';
 import 'features/auth/session.dart';
-import 'features/auth/server_address.dart';
 import 'features/auth/sign_in.dart';
 import 'routing/workspace.dart';
 
@@ -22,81 +21,28 @@ class ServerApp extends StatefulWidget {
 }
 
 class _ServerAppState extends State<ServerApp> {
-  Uri? _base;
-  ApiClient? _api;
-  bool _loading = true;
+  late final ApiClient _api;
 
   @override
   void initState() {
     super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    Uri? base;
-    try {
-      base = await ApiConfig.load();
-    } catch (_) {
-      // The server can be configured again from the setup screen.
-    }
-    if (mounted) _useServer(base);
-  }
-
-  void _useServer(Uri? base) {
-    final previous = _api;
-    setState(() {
-      _loading = false;
-      _base = base;
-      _api = base == null
-          ? null
-          : ApiClient(base, SecureSessionStore(base.toString()));
-    });
-    previous?.dispose();
-  }
-
-  Future<void> _configure(BuildContext context) async {
-    final base = await showDialog<Uri>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => ServerAddressDialog(_base),
-    );
-    if (mounted && base != null && base != _base) _useServer(base);
+    final base = ApiConfig.baseUri;
+    _api = ApiClient(base, SecureSessionStore(base.toString()));
   }
 
   @override
   void dispose() {
-    _api?.dispose();
+    _api.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    final api = _api;
-    if (api != null) {
-      return GradeApp(api, key: ValueKey(_base), onConfigure: _configure);
-    }
-    return _materialApp(
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Adresse du serveur')),
-        body: Center(
-          child: _loading
-              ? const CircularProgressIndicator()
-              : Builder(
-                  builder: (context) => FilledButton(
-                    onPressed: () => _configure(context),
-                    child: const Text('Configurer le serveur'),
-                  ),
-                ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => GradeApp(_api);
 }
 
 class GradeApp extends StatefulWidget {
-  const GradeApp(this.api, {super.key, this.onConfigure});
+  const GradeApp(this.api, {super.key});
   final ApiClient api;
-  final Future<void> Function(BuildContext)? onConfigure;
 
   @override
   State<GradeApp> createState() => _GradeAppState();
@@ -119,24 +65,9 @@ class _GradeAppState extends State<GradeApp> {
       if (snapshot.hasError) {
         return _materialApp(
           home: Scaffold(
-            body: Builder(
-              builder: (context) => Column(
-                children: [
-                  Expanded(
-                    child: LoadError(
-                      snapshot.error!,
-                      () => setState(() => _restore = widget.api.restore()),
-                    ),
-                  ),
-                  if (widget.onConfigure case final configure?)
-                    SafeArea(
-                      child: TextButton(
-                        onPressed: () => configure(context),
-                        child: const Text('Adresse du serveur'),
-                      ),
-                    ),
-                ],
-              ),
+            body: LoadError(
+              snapshot.error!,
+              () => setState(() => _restore = widget.api.restore()),
             ),
           ),
         );
@@ -149,7 +80,7 @@ class _GradeAppState extends State<GradeApp> {
             key: ValueKey((session?.username, session?.role)),
             showInternalIds: session?.role == Role.admin,
             home: session == null
-                ? SignIn(widget.api, onConfigure: widget.onConfigure)
+                ? SignIn(widget.api)
                 : Workspace(widget.api, session),
           );
         },

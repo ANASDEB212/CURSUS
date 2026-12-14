@@ -8,9 +8,8 @@ import '../../core/widgets/record_form.dart';
 import '../../core/widgets/records.dart';
 
 class SignIn extends StatefulWidget {
-  const SignIn(this.api, {super.key, this.onConfigure});
+  const SignIn(this.api, {super.key});
   final ApiClient api;
-  final Future<void> Function(BuildContext)? onConfigure;
 
   @override
   State<SignIn> createState() => _SignInState();
@@ -207,12 +206,6 @@ class _SignInState extends State<SignIn> {
                   const SizedBox(height: 8),
                   const LinearProgressIndicator(),
                 ],
-                if (widget.onConfigure case final configure?)
-                  TextButton.icon(
-                    onPressed: _busy ? null : () => configure(context),
-                    icon: const Icon(Icons.settings_outlined, size: 18),
-                    label: const Text('Adresse du serveur'),
-                  ),
               ],
             ),
           ),

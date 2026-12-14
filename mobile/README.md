@@ -6,7 +6,11 @@ Use Flutter stable with the Android SDK and command-line tools. The migration us
 
 Follow the [project setup guide](../README.md#mysql-et-api-spring-boot) to start MySQL and the API on port 8080.
 
-## Configure the Wi-Fi connection and build
+## Run on the Android Studio emulator
+
+Open `mobile/` in Android Studio, select an Android emulator, and run the Flutter app. It opens the sign-in page and uses `http://10.0.2.2:8080/api` to reach Spring Boot on the host computer.
+
+## Build for a physical phone
 
 1. Connect the smartphone and computer to the same Wi-Fi. On Linux, use `ip -4 -br addr` and `ip -4 route show default` to find the computer's IPv4 on the active wireless interface.
 2. If UFW is active, allow TCP 8080 from the local Wi-Fi subnet only. Substitute your real interface and subnet.
@@ -22,10 +26,10 @@ Follow the [project setup guide](../README.md#mysql-et-api-spring-boot) to start
    flutter pub get
    flutter analyze
    flutter test
-   flutter build apk --release
+   flutter build apk --release --dart-define=API_BASE_URL=http://192.168.1.100:8080/api
    ```
 
-   On first launch, tap **Configurer le serveur** and enter the computer's private IPv4 (for example, `192.168.1.100`). A bare IP uses port 8080 and the `/api` path. A full API URL also works. To switch servers later, use **Adresse du serveur** on the sign-in screen. The app saves the new address on the phone, so there is no need to rebuild. `--dart-define=API_BASE_URL=...` can still supply an optional initial default for new installations. Android permits cleartext for private-IPv4 HTTP LAN builds. Use an HTTPS base URL for deployment. The local release uses Flutter's generated debug signing configuration for sideloading. Configure your own signing key before distribution.
+   Replace `192.168.1.100` with the computer’s Wi-Fi address. Use an HTTPS base URL for deployment. The local release uses Flutter's generated debug signing configuration for sideloading. Configure your own signing key before distribution.
 
 ## Install and test on the phone
 

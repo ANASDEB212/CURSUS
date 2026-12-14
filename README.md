@@ -33,6 +33,6 @@ flutter test
 flutter run
 ```
 
-Pour tester sur un téléphone connecté au même Wi-Fi que le serveur, ouvrez **Configurer le serveur** dans l’application. Saisissez l’adresse IPv4 locale de l’ordinateur, ou une adresse complète comme `http://192.168.1.100:8080/api` en adaptant l’IP. Vous pouvez modifier l’adresse depuis l’écran de connexion. Utilisez HTTPS pour un accès hors du réseau local.
+Dans Android Studio, ouvrez `mobile/`, sélectionnez un émulateur et lancez l’application. Elle utilise automatiquement `http://10.0.2.2:8080/api` pour joindre Spring Boot sur le même ordinateur.
 
 Les étapes de compilation de l’APK et de test sur un téléphone sont détaillées dans le [guide Flutter](mobile/README.md).
