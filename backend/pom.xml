@@ -15,7 +15,7 @@
     <artifactId>grade-management</artifactId>
     <version>1.0.0</version>
     <name>grade-management</name>
-    <description>EST Grade Management System - Ibn Zohr University</description>
+    <description>CURSUS - Plateforme académique de gestion des notes</description>
 
     <properties>
         <java.version>21</java.version>

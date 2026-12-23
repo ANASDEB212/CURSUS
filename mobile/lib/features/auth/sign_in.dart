@@ -1,6 +1,4 @@
-import 'package:flutter/services.dart' show PlatformException;
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/network/api_client.dart';
 import '../../core/theme.dart';
@@ -217,7 +215,7 @@ class _SignInState extends State<SignIn> {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: DecoratedBox(
-      decoration: const BoxDecoration(gradient: estlGradient),
+      decoration: const BoxDecoration(gradient: cursusGradient),
       child: SafeArea(
         child: LayoutBuilder(
           builder: (context, viewport) {
@@ -241,7 +239,7 @@ class _SignInState extends State<SignIn> {
                                 children: [
                                   _SignInBrand(),
                                   SizedBox(height: 20),
-                                  _SignInContacts(),
+                                  _SignInHelp(),
                                 ],
                               ),
                             ),
@@ -256,9 +254,7 @@ class _SignInState extends State<SignIn> {
                             const SizedBox(height: 22),
                             credentials,
                             const SizedBox(height: 16),
-                            const _SignInContacts(
-                              alignment: WrapAlignment.center,
-                            ),
+                            const _SignInHelp(),
                           ],
                         ),
                 ),
@@ -279,22 +275,33 @@ class _SignInBrand extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Row(
       children: [
-        const EstlEmblem(size: 64),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Image.asset(
+              'assets/cursus_logo.png',
+              width: 128,
+              height: 64,
+              fit: BoxFit.contain,
+              semanticLabel: 'CURSUS',
+            ),
+          ),
+        ),
         const SizedBox(width: 16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'MyESTL',
-                style: text.headlineMedium?.copyWith(
+                'Plateforme académique',
+                style: text.titleMedium?.copyWith(
                   color: Colors.white,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
-              ),
-              Text(
-                'Université Ibn Zohr',
-                style: text.bodyMedium?.copyWith(color: estlOnBlue),
               ),
             ],
           ),
@@ -304,123 +311,13 @@ class _SignInBrand extends StatelessWidget {
   }
 }
 
-class _SignInContacts extends StatelessWidget {
-  const _SignInContacts({this.alignment = WrapAlignment.start});
-
-  final WrapAlignment alignment;
-
-  Future<void> _openLink(BuildContext context, String address) async {
-    try {
-      if (await launchUrl(
-        Uri.parse(address),
-        mode: LaunchMode.externalApplication,
-      )) {
-        return;
-      }
-    } on PlatformException {
-      // The device may not have an app that can open the address.
-    }
-    if (context.mounted) notice(context, 'Impossible d’ouvrir ce lien.');
-  }
+class _SignInHelp extends StatelessWidget {
+  const _SignInHelp();
 
   @override
-  Widget build(BuildContext context) {
-    final linkStyle = TextButton.styleFrom(
-      foregroundColor: Colors.white,
-      backgroundColor: Colors.white.withValues(alpha: .11),
-      minimumSize: const Size(48, 48),
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      side: BorderSide(color: Colors.white.withValues(alpha: .24)),
-    );
-    return Column(
-      crossAxisAlignment: alignment == WrapAlignment.center
-          ? CrossAxisAlignment.center
-          : CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          alignment: alignment,
-          spacing: 8,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            TextButton.icon(
-              style: linkStyle,
-              onPressed: () => _openLink(context, 'https://www.estl.ac.ma/'),
-              icon: const Icon(Icons.language_rounded, size: 19),
-              label: const Text('www.estl.ac.ma'),
-            ),
-            IconButton(
-              tooltip: 'Instagram',
-              onPressed: () =>
-                  _openLink(context, 'https://www.instagram.com/est.laayoune'),
-              icon: const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomLeft,
-                    end: Alignment.topRight,
-                    colors: [Color(0xFFC03056), Color(0xFF8D28A5)],
-                  ),
-                  shape: BoxShape.circle,
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(10),
-                  child: CustomPaint(
-                    size: Size.square(22),
-                    painter: _InstagramLogo(),
-                  ),
-                ),
-              ),
-            ),
-            IconButton(
-              tooltip: 'Facebook',
-              onPressed: () => _openLink(
-                context,
-                'https://www.facebook.com/share/1A6vWrKidD/',
-              ),
-              icon: const CircleAvatar(
-                radius: 21,
-                backgroundColor: Color(0xFF1877F2),
-                child: Icon(Icons.facebook, color: Colors.white, size: 27),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        TextButton.icon(
-          style: linkStyle,
-          onPressed: () => _openLink(context, 'tel:+212658566033'),
-          icon: const Icon(Icons.phone_rounded, size: 19),
-          label: const Text('+212 6 58 56 60 33'),
-        ),
-      ],
-    );
-  }
-}
-
-class _InstagramLogo extends CustomPainter {
-  const _InstagramLogo();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final stroke = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.9;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        (Offset.zero & size).deflate(1.5),
-        const Radius.circular(5.5),
-      ),
-      stroke,
-    );
-    canvas.drawCircle(size.center(Offset.zero), 4.2, stroke);
-    canvas.drawCircle(
-      Offset(size.width - 6, 6),
-      1.15,
-      Paint()..color = Colors.white,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_InstagramLogo oldDelegate) => false;
+  Widget build(BuildContext context) => Text(
+    'Besoin d’aide ? Contactez votre administrateur.',
+    textAlign: TextAlign.center,
+    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: cursusOnBlue),
+  );
 }

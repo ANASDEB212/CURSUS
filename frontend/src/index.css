@@ -1,0 +1,144 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f2f5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f0f2f5; }
+::-webkit-scrollbar-thumb { background: #c8d3e8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #003a8c; }
+
+/* ── Keyframes ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmerMove {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+@keyframes goldBar {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* ── Page transition ── */
+.page-enter {
+  animation: slideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Staggered card animation ── */
+.stagger-card {
+  animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Hoverable cards lift ── */
+.ant-card-hoverable {
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+.ant-card-hoverable:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 10px 30px rgba(0, 21, 41, 0.13) !important;
+}
+
+/* ── Table row hover tint ── */
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td {
+  background: #f0f5ff !important;
+  transition: background 0.15s !important;
+}
+.ant-table-row-danger { background-color: #fff2f0 !important; }
+.ant-table-row-warning { background-color: #fffbe6 !important; }
+
+/* ── Statistic value slide-in ── */
+.ant-statistic-content {
+  animation: slideUp 0.5s ease both;
+}
+
+/* ── Button press ── */
+.ant-btn {
+  transition: transform 0.1s ease, box-shadow 0.2s ease !important;
+}
+.ant-btn:active {
+  transform: scale(0.96) !important;
+}
+
+/* ── Gold accent bar for page titles ── */
+.page-title-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.page-title-bar::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 26px;
+  background: linear-gradient(180deg, #faad14 0%, #003a8c 100%);
+  border-radius: 2px;
+  flex-shrink: 0;
+  animation: goldBar 0.4s ease both;
+  transform-origin: top;
+}
+
+/* ── Notification badge pulse ── */
+.ant-badge-count {
+  animation: softPulse 2.4s ease-in-out infinite;
+}
+
+/* ── Menu active item glow ── */
+.ant-menu-dark .ant-menu-item-selected {
+  box-shadow: inset 3px 0 0 #faad14 !important;
+  transition: box-shadow 0.2s ease !important;
+}
+
+/* ── Tag entrance ── */
+.ant-tag {
+  animation: scaleIn 0.2s ease both;
+}
+
+/* ── Alert entrance ── */
+.ant-alert {
+  animation: slideInLeft 0.3s ease both;
+}
+
+/* ── Modal entrance ── */
+.ant-modal-content {
+  animation: scaleIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Skeleton shimmer ── */
+.ant-skeleton-content .ant-skeleton-title,
+.ant-skeleton-content .ant-skeleton-paragraph > li {
+  background: linear-gradient(90deg, #f0f2f5 25%, #e8ecf4 50%, #f0f2f5 75%);
+  background-size: 200% 100%;
+  animation: shimmerMove 1.6s ease infinite;
+}

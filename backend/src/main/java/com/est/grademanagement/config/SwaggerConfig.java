@@ -16,8 +16,8 @@ public class SwaggerConfig {
         final String securitySchemeName = "bearerAuth";
         return new OpenAPI()
                 .info(new Info()
-                        .title("EST Grade Management API")
-                        .description("Système de gestion des notes - École Supérieure de Technologie, Ibn Zohr University")
+                        .title("CURSUS API")
+                        .description("Plateforme académique de gestion des notes et des résultats")
                         .version("1.0.0"))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new Components()

@@ -1,6 +1,6 @@
-# MyESTL
+# CURSUS
 
-MyESTL est l’application de gestion des notes de l’École Supérieure de Technologie de Laâyoune. Le client Flutter pour Android se trouve dans `mobile/`, l’API Spring Boot dans `backend/` et le suivi de la migration dans `migration_docs/`.
+CURSUS est une application de gestion des notes pour les établissements d’enseignement supérieur. Le client web React se trouve dans `frontend/`, le client Flutter pour Android dans `mobile/`, l’API Spring Boot dans `backend/` et le suivi de la migration dans `migration_docs/`.
 
 ## MySQL et API Spring Boot
 

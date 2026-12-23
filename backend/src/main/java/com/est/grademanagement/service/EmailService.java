@@ -28,7 +28,7 @@ public class EmailService {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(fromAddress.isBlank() ? "noreply@localhost" : fromAddress);
         message.setTo(email);
-        message.setSubject("Réinitialisation du mot de passe — EST Ibn Zohr");
+        message.setSubject("Réinitialisation du mot de passe — CURSUS");
         message.setText("Saisissez ce code dans l’application pour choisir un nouveau mot de passe. "
                 + "Ce code est valable une heure.\n\n" + token);
         mailSender.send(message);
@@ -65,7 +65,7 @@ public class EmailService {
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
         helper.setFrom(fromAddress);
         helper.setTo(toEmail);
-        helper.setSubject("Bienvenue sur la plateforme de gestion des notes — EST Ibn Zohr");
+        helper.setSubject("Bienvenue sur CURSUS");
         helper.setText(buildWelcomeHtml(fullName, username, rawPassword, roleLabel), true);
         mailSender.send(message);
     }
@@ -98,7 +98,7 @@ public class EmailService {
               <div class="wrap">
                 <div class="hdr">
                   <h1>Bienvenue sur la plateforme de gestion des notes</h1>
-                  <p>École Supérieure de Technologie — Agadir · EST Ibn Zohr</p>
+                  <p>CURSUS · Plateforme académique</p>
                 </div>
                 <div class="bdy">
                   <p>Bonjour <strong>%s</strong>,</p>
@@ -131,7 +131,7 @@ public class EmailService {
                   </div>
                 </div>
                 <div class="ftr">
-                  Cet e-mail a été envoyé automatiquement par le système de gestion des notes de l'EST Ibn Zohr.
+                  Cet e-mail a été envoyé automatiquement par la plateforme CURSUS.
                   Veuillez ne pas y répondre directement.
                 </div>
               </div>

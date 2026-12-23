@@ -302,12 +302,12 @@ class _WorkspaceMenu extends StatelessWidget {
       margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        gradient: estlGradient,
+        gradient: cursusGradient,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
-          const EstlEmblem(size: 36),
+          const CursusEmblem(size: 36),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -315,7 +315,7 @@ class _WorkspaceMenu extends StatelessWidget {
               children: [
                 if (permanent)
                   Text(
-                    'MyESTL',
+                    'CURSUS',
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: Colors.white,
                     ),
@@ -332,7 +332,7 @@ class _WorkspaceMenu extends StatelessWidget {
                 ),
                 Text(
                   session.role.label,
-                  style: theme.textTheme.bodySmall?.copyWith(color: estlOnBlue),
+                  style: theme.textTheme.bodySmall?.copyWith(color: cursusOnBlue),
                 ),
               ],
             ),
@@ -365,11 +365,11 @@ class _WorkspaceMenu extends StatelessWidget {
       );
     }
     return Material(
-      color: estlNavy,
+      color: cursusNavy,
       child: ListTileTheme(
-        textColor: estlOnBlue,
-        iconColor: estlOnBlue,
-        selectedColor: estlGold,
+        textColor: cursusOnBlue,
+        iconColor: cursusOnBlue,
+        selectedColor: cursusGold,
         selectedTileColor: const Color(0xFF183A64),
         child: SafeArea(
           right: false,

@@ -37,8 +37,8 @@ public class PdfGenerator {
     private static final DeviceRgb HEADER_BG      = new DeviceRgb(0, 102, 179);  // blue
     private static final DeviceRgb ACCENT_COLOR   = new DeviceRgb(230, 240, 255); // light blue bg
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final ClassPathResource UNIVERSITY_LOGO =
-            new ClassPathResource("branding/universite-ibn-zohr.png");
+    private static final ClassPathResource CURSUS_LOGO =
+            new ClassPathResource("branding/cursus.png");
 
     public byte[] generateDeliberationPV(Deliberation d, List<Grade> grades, String signatureHash) {
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -262,16 +262,16 @@ public class PdfGenerator {
         Table header = new Table(UnitValue.createPercentArray(new float[]{1, 6}))
                 .setWidth(UnitValue.createPercentValue(100));
 
-        Image logo = new Image(ImageDataFactory.create(UNIVERSITY_LOGO.getContentAsByteArray()))
+        Image logo = new Image(ImageDataFactory.create(CURSUS_LOGO.getContentAsByteArray()))
                 .scaleToFit(68, 68);
         header.addCell(new Cell().add(logo).setBorder(Border.NO_BORDER).setPadding(0)
                 .setVerticalAlignment(VerticalAlignment.MIDDLE));
 
-        Cell institution = noBorderCell(new Paragraph("Université Ibn Zohr")
-                .setFontSize(10).setFontColor(PRIMARY_COLOR).setMargin(0))
+        Cell institution = noBorderCell(new Paragraph("CURSUS")
+                .setBold().setFontSize(13).setFontColor(PRIMARY_COLOR).setMargin(0))
                 .setVerticalAlignment(VerticalAlignment.MIDDLE);
-        institution.add(new Paragraph("École Supérieure de Technologie de Laâyoune")
-                .setBold().setFontSize(13).setFontColor(PRIMARY_COLOR).setMargin(0));
+        institution.add(new Paragraph("Plateforme académique")
+                .setFontSize(10).setFontColor(PRIMARY_COLOR).setMargin(0));
         if (department != null && !department.isBlank()) {
             institution.add(new Paragraph("Filière : " + department)
                     .setFontSize(9).setFontColor(ColorConstants.DARK_GRAY).setMargin(0));

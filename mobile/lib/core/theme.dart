@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
-const estlBlue = Color(0xFF003A8C);
-const estlNavy = Color(0xFF001529);
-const estlGold = Color(0xFFFAAD14);
-const estlOnBlue = Color(0xFFD7E6FF);
+const cursusBlue = Color(0xFF003A8C);
+const cursusNavy = Color(0xFF001529);
+const cursusGold = Color(0xFFFAAD14);
+const cursusOnBlue = Color(0xFFD7E6FF);
 
-const estlGradient = LinearGradient(
+const cursusGradient = LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
-  colors: [estlNavy, estlBlue],
+  colors: [cursusNavy, cursusBlue],
 );
 
-class EstlEmblem extends StatelessWidget {
-  const EstlEmblem({super.key, this.size = 56});
+class CursusEmblem extends StatelessWidget {
+  const CursusEmblem({super.key, this.size = 56});
 
   final double size;
 
@@ -25,30 +25,30 @@ class EstlEmblem extends StatelessWidget {
     child: Padding(
       padding: EdgeInsets.all(size * .09),
       child: Image.asset(
-        'assets/myestl_emblem.png',
+        'assets/cursus_symbol.png',
         width: size,
         height: size,
         fit: BoxFit.contain,
-        semanticLabel: 'Emblème de l’EST Laâyoune',
+        semanticLabel: 'Emblème CURSUS',
         cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
       ),
     ),
   );
 }
 
-ThemeData myEstlTheme(Brightness brightness) {
+ThemeData cursusTheme(Brightness brightness) {
   final light = brightness == Brightness.light;
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: estlBlue,
+        seedColor: cursusBlue,
         brightness: brightness,
       ).copyWith(
-        primary: light ? estlBlue : const Color(0xFFAFC9FF),
+        primary: light ? cursusBlue : const Color(0xFFAFC9FF),
         primaryContainer: light
             ? const Color(0xFFEAF2FF)
             : const Color(0xFF203B60),
-        onPrimaryContainer: light ? estlBlue : const Color(0xFFD7E6FF),
-        secondary: light ? const Color(0xFF805200) : estlGold,
+        onPrimaryContainer: light ? cursusBlue : const Color(0xFFD7E6FF),
+        secondary: light ? const Color(0xFF805200) : cursusGold,
         secondaryContainer: light
             ? const Color(0xFFFFF0D4)
             : const Color(0xFF442D13),
@@ -73,7 +73,7 @@ ThemeData myEstlTheme(Brightness brightness) {
   const dock = Color(0xFFE0EBFD);
 
   return base.copyWith(
-    scaffoldBackgroundColor: light ? const Color(0xFFF1F5FA) : estlNavy,
+    scaffoldBackgroundColor: light ? const Color(0xFFF1F5FA) : cursusNavy,
     textTheme: base.textTheme.copyWith(
       headlineSmall: base.textTheme.headlineSmall?.copyWith(
         fontSize: 20,
@@ -95,7 +95,7 @@ ThemeData myEstlTheme(Brightness brightness) {
     ),
     appBarTheme: AppBarTheme(
       backgroundColor: scheme.surface,
-      foregroundColor: light ? estlNavy : Colors.white,
+      foregroundColor: light ? cursusNavy : Colors.white,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       centerTitle: false,
@@ -103,7 +103,7 @@ ThemeData myEstlTheme(Brightness brightness) {
         fontFamily: 'Inter',
         fontWeight: FontWeight.w700,
         fontSize: 20,
-        color: light ? estlNavy : Colors.white,
+        color: light ? cursusNavy : Colors.white,
       ),
     ),
     cardTheme: CardThemeData(
@@ -160,7 +160,7 @@ ThemeData myEstlTheme(Brightness brightness) {
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: estlNavy,
+      backgroundColor: cursusNavy,
       surfaceTintColor: Colors.transparent,
       indicatorColor: const Color(0xFF244868),
       elevation: 0,
@@ -169,12 +169,12 @@ ThemeData myEstlTheme(Brightness brightness) {
         (states) => TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: states.contains(WidgetState.selected) ? estlGold : dock,
+          color: states.contains(WidgetState.selected) ? cursusGold : dock,
         ),
       ),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
-          color: states.contains(WidgetState.selected) ? estlGold : dock,
+          color: states.contains(WidgetState.selected) ? cursusGold : dock,
           size: 22,
         ),
       ),

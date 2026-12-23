@@ -2,7 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- ApiConfig validates the server at runtime and restricts HTTP to private IPv4. -->
     <application
-        android:label="MyESTL"
+        android:label="CURSUS"
         android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:name="${applicationName}"

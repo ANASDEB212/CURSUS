@@ -95,13 +95,13 @@ MaterialApp _materialApp({
   bool showInternalIds = false,
 }) => MaterialApp(
   key: key,
-  title: 'MyESTL',
+  title: 'CURSUS',
   debugShowCheckedModeBanner: false,
   localizationsDelegates: GlobalMaterialLocalizations.delegates,
   supportedLocales: const [Locale('fr')],
   locale: const Locale('fr'),
-  theme: myEstlTheme(Brightness.light),
-  darkTheme: myEstlTheme(Brightness.dark),
+  theme: cursusTheme(Brightness.light),
+  darkTheme: cursusTheme(Brightness.dark),
   builder: (_, child) =>
       RecordViewScope(showInternalIds: showInternalIds, child: child!),
   home: home,

@@ -189,7 +189,7 @@ class _DashboardState extends State<Dashboard> {
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
-                    gradient: estlGradient,
+                    gradient: cursusGradient,
                   ),
                   child: Row(
                     children: [
@@ -200,7 +200,7 @@ class _DashboardState extends State<Dashboard> {
                             Text(
                               '$_greeting,',
                               style: theme.textTheme.bodySmall?.copyWith(
-                                color: estlOnBlue,
+                                color: cursusOnBlue,
                               ),
                             ),
                             const SizedBox(height: 3),
@@ -214,7 +214,7 @@ class _DashboardState extends State<Dashboard> {
                             Text(
                               widget.role.label,
                               style: theme.textTheme.bodyMedium?.copyWith(
-                                color: estlGold,
+                                color: cursusGold,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -222,7 +222,7 @@ class _DashboardState extends State<Dashboard> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const EstlEmblem(size: 50),
+                      const CursusEmblem(size: 50),
                     ],
                   ),
                 ),

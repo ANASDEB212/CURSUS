@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/services.dart' show MethodChannel;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart'
@@ -104,7 +103,7 @@ void main() {
       await tester.runAsync(api.restore);
       await tester.pumpWidget(
         MaterialApp(
-          theme: myEstlTheme(Brightness.dark),
+          theme: cursusTheme(Brightness.dark),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context)
                 .copyWith(textScaler: const TextScaler.linear(1.6)),
@@ -882,7 +881,12 @@ void main() {
       );
       await tester.pumpWidget(GradeApp(api));
       await tester.pumpAndSettle();
-      expect(find.text('MyESTL'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (widget) => widget is Image && widget.semanticLabel == 'CURSUS',
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Mot de passe oublié ?'), findsOneWidget);
       expect(find.text('J’ai reçu un code'), findsNothing);
       await tester.tap(find.text('Mot de passe oublié ?'));
@@ -903,51 +907,29 @@ void main() {
     },
   );
 
-  testWidgets('sign-in shows only the site, social links and phone contacts', (
+  testWidgets('sign-in displays generic CURSUS support information', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(360, 720);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
-    const launcher = MethodChannel('plugins.flutter.io/url_launcher');
-    final messenger =
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    final launched = <String>[];
-    messenger.setMockMethodCallHandler(launcher, (call) async {
-      expect(call.method, 'launch');
-      launched.add(call.arguments['url'] as String);
-      return true;
-    });
-    addTearDown(() => messenger.setMockMethodCallHandler(launcher, null));
     final api = _api(
       _Store(),
       (_) async => throw StateError('Unexpected network request'),
     );
     await tester.pumpWidget(GradeApp(api));
     await tester.pumpAndSettle();
+    expect(find.text('Plateforme académique'), findsOneWidget);
     expect(
-      find.text('École Supérieure de Technologie de Laâyoune'),
-      findsNothing,
+      find.text('Besoin d’aide ? Contactez votre administrateur.'),
+      findsOneWidget,
     );
-    expect(
-      find.text('Quartier 25 Mars · BP 3007\nLaâyoune, Maroc'),
-      findsNothing,
-    );
-
-    final links = {
-      find.text('www.estl.ac.ma'): 'https://www.estl.ac.ma/',
-      find.byTooltip('Instagram'): 'https://www.instagram.com/est.laayoune',
-      find.byTooltip('Facebook'): 'https://www.facebook.com/share/1A6vWrKidD/',
-      find.text('+212 6 58 56 60 33'): 'tel:+212658566033',
-    };
-    for (final link in links.keys) {
-      await tester.ensureVisible(link);
-      await tester.pumpAndSettle();
-      await tester.tap(link);
-      await tester.pumpAndSettle();
-    }
-    expect(launched, links.values.toList());
+    expect(find.text('Université Ibn Zohr'), findsNothing);
+    expect(find.text('www.estl.ac.ma'), findsNothing);
+    expect(find.byTooltip('Instagram'), findsNothing);
+    expect(find.byTooltip('Facebook'), findsNothing);
+    expect(find.text('+212 6 58 56 60 33'), findsNothing);
   });
 
   testWidgets('the drawer signs out beneath the profile after confirmation', (
